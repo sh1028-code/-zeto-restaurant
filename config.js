@@ -1,3 +1,2 @@
-// 구글 시트 기록 서버 주소를 아래 따옴표 안에 붙여넣고 저장한 뒤, 이 파일을 다시 올려요.
-// 예: window.ZETO_API='https://script.google.com/macros/s/AKfy.../exec';
-window.ZETO_API='';
+// 구글 시트 기록 서버 주소 (Apps Script 웹 앱 URL)
+window.ZETO_API='https://script.google.com/macros/s/AKfycbzNppNz_DpReHCmCilLR-BhK0uP-xKHWHgyFhGH7tiuShAnGIzlMfWpvHQm5ZrPIZt1Rg/exec';

@@ -1,12 +1,18 @@
 // 구글 시트 > 확장 프로그램 > Apps Script 에 이 코드를 통째로 붙여넣고 저장 후 '웹 앱'으로 배포하세요.
 // 반마다 '3반' 같은 탭이 자동으로 만들어지고, 학생이 단계를 끝낼 때마다 그 반 탭의 학생 줄이 갱신돼요.
 // '로그' 탭에는 단계가 끝날 때마다 한 줄씩 쌓여요.
+// ① 시트에서 [확장 프로그램 > Apps Script]로 열었다면 SHEET_ID는 비워 두세요.
+// ② script.google.com 에서 따로 만들었다면, 시트 주소 .../spreadsheets/d/여기부분/edit 의 '여기부분'을 아래 따옴표 안에 넣으세요.
+const SHEET_ID='';
+function book(){const b=SHEET_ID?SpreadsheetApp.openById(SHEET_ID):SpreadsheetApp.getActiveSpreadsheet();if(!b)throw new Error('시트와 연결되지 않았어요. SHEET_ID에 시트 주소의 ID를 넣어 주세요.');return b}
+// 처음 한 번 위쪽 함수 선택칸에서 setup 을 골라 [실행]을 눌러 권한을 허용하세요.
+function setup(){book();logSheet()}
 const HEAD=['이름','진행','총점','정확도(%)','1일차','2일차','3일차','4일차','5일차','보스','모자','앞치마','꾸미기','배경','마지막 기록'];
-function sheetFor(cls){const ss=SpreadsheetApp.getActiveSpreadsheet(),n=cls+'반';let s=ss.getSheetByName(n);if(!s){s=ss.insertSheet(n);s.appendRow(HEAD);s.setFrozenRows(1);s.getRange(1,1,1,HEAD.length).setFontWeight('bold')}return s}
-function logSheet(){const ss=SpreadsheetApp.getActiveSpreadsheet();let s=ss.getSheetByName('로그');if(!s){s=ss.insertSheet('로그');s.appendRow(['시간','반','이름','단계','단계점수','총점','정확도'])}return s}
+function sheetFor(cls){const ss=book(),n=cls+'반';let s=ss.getSheetByName(n);if(!s){s=ss.insertSheet(n);s.appendRow(HEAD);s.setFrozenRows(1);s.getRange(1,1,1,HEAD.length).setFontWeight('bold')}return s}
+function logSheet(){const ss=book();let s=ss.getSheetByName('로그');if(!s){s=ss.insertSheet('로그');s.appendRow(['시간','반','이름','단계','단계점수','총점','정확도'])}return s}
 function out(o){return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON)}
 function doGet(e){if(e&&e.parameter&&e.parameter.ping)return out({ok:1,v:2});const all=[];
- SpreadsheetApp.getActiveSpreadsheet().getSheets().forEach(s=>{const m=s.getName().match(/^(\d+)반$/);if(!m)return;
+ book().getSheets().forEach(s=>{const m=s.getName().match(/^(\d+)반$/);if(!m)return;
   s.getDataRange().getValues().slice(1).forEach(r=>{if(!r[0])return;all.push({cls:+m[1],name:String(r[0]),score:+r[2]||0,acc:+r[3]||0,st:[r[4],r[5],r[6],r[7],r[8],r[9]],eq:{hat:String(r[10]),out:String(r[11]),acc:String(r[12]),bg:String(r[13])}})})});
  return out(all)}
 function doPost(e){const l=LockService.getScriptLock();l.waitLock(10000);try{
