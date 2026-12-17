@@ -13,8 +13,8 @@
 :root{--bg:#ffe9b8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1f16}}
 :root[data-theme="dark"]{--bg:#2a1f16}
-html,body{height:100%;margin:0;background:var(--bg);overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;font-family:"Jua","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#3b2417}
-button{font-family:inherit;color:#3b2417;cursor:pointer}
+html,body{height:100%;margin:0;background:var(--bg);overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Nanum Gothic","Segoe UI",system-ui,sans-serif;font-weight:700;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;color:#3b2417}
+button{font-family:inherit;font-weight:700;color:#3b2417;cursor:pointer}
 #stage{position:absolute;left:50%;top:50%;width:960px;height:600px;margin:-300px 0 0 -480px;overflow:hidden;border-radius:18px;border:5px solid #3b2417;box-sizing:border-box;background:#f3c27a}
 #wall{position:absolute;left:0;top:0;width:100%;height:160px;background:var(--wall);border-bottom:8px solid #8a5a2b}
 #floor{position:absolute;left:0;top:168px;width:100%;height:432px;background:var(--floor)}
@@ -59,8 +59,8 @@ button{font-family:inherit;color:#3b2417;cursor:pointer}
 @keyframes bounce{50%{transform:translateY(-8px)}}@keyframes up{to{transform:translateY(-60px);opacity:0}}
 @keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
 @media (prefers-reduced-motion:reduce){.walk,.bub.wait,.dish.ready{animation:none}}
-#stage{border-radius:0;border:6px solid #2b1b3d;image-rendering:pixelated}
-#hud{font-family:'Press Start 2P','Jua',monospace;font-size:14px;background:#2b1b3d}
+#stage{border-radius:0;border:6px solid #2b1b3d}
+#hud{font-family:inherit;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;background:#2b1b3d}
 #wall{border-bottom:8px solid #7a4a22}
 #kitchen{border-radius:0;background:repeating-linear-gradient(0deg,#c98f5a 0 12px,#b57d49 12px 16px);box-shadow:0 6px 0 #7a4a22}
 .dish{border-radius:0;box-shadow:3px 3px 0 #2b1b3d}.dish.ready{box-shadow:0 0 0 3px #ffd23f,3px 3px 0 3px #2b1b3d}
@@ -93,6 +93,9 @@ button{font-family:inherit;color:#3b2417;cursor:pointer}
 .ch.mad:not(.walk):not(.boss){animation:tremble .22s infinite}.ch.mad:not(.boss) .mdx{filter:sepia(.6) saturate(5) hue-rotate(-25deg)}
 @keyframes sweat{50%{transform:translateY(5px);opacity:.6}}@keyframes pulse2{to{transform:scale(1.3)}}@keyframes tremble{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
 #q{top:46px}.qb{height:10px;background:#ddd;border:2px solid #3b2417;margin:2px 0 6px}.qb s{display:block;height:100%;width:100%;background:#6cc26c}
+.card.wide{width:900px;max-height:556px}.chip{display:inline-block;background:#fff;border:3px solid #3b2417;padding:2px 12px;margin:3px;font-size:22px}.bigt{font-size:96px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.pods{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:8px 0}.pod{width:190px;border:4px solid #3b2417;text-align:center;padding:6px;box-sizing:border-box;background:#ffe27a}.pod.p1{height:210px}.pod.p2{height:180px;background:#d8d8e4}.pod.p3{height:160px;background:#e6b07a}.pod .av{margin:0 auto}
+.lb{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px;text-align:left;max-height:190px;overflow:auto}.lr{display:flex;gap:8px;align-items:center;font-size:20px;border-bottom:2px dashed #e0c9a6;padding:2px 4px}.lr b{width:34px}.lr span:nth-of-type(2){flex:1}
 </style></head><body>
 <div id="stage">
 <div id="wall"></div><div id="floor"></div><div id="deco"></div><div id="door">🚪</div>
@@ -101,7 +104,6 @@ button{font-family:inherit;color:#3b2417;cursor:pointer}
 </div>
 <script src="config.js"></script>
 <script>let DIP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e;const b=document.querySelector('#inst');if(b)b.style.display=''});
-(()=>{try{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Jua&family=Press+Start+2P&display=swap';document.head.append(l)}catch(e){}})();
 
 const $=s=>document.querySelector(s),R=n=>Math.floor(Math.random()*n),P=a=>a[R(a.length)],S=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
@@ -236,7 +238,7 @@ async function flushQ(){const q=LS.get('zq',[]);if(!q.length||!API())return;cons
 async function save(){SVT='';const rec={cls:+PR.cls,name:PR.name,day:G.day,ss:(D&&D.pts)||0,score:score(),acc:Math.round(acc()*100),eq:{hat:G.eq.hat,out:G.eq.out,acc:G.eq.acc,bg:G.eq.bg}};lmerge(rec);let ok=false;
  if(!API())SVT='⚠️ 선생님 기록 서버가 연결되지 않아 이 기기에만 저장됐어요';
  else{try{ok=await apiPost(rec)}catch(e){}if(ok){flushQ();SVT='✅ 선생님께 기록이 전달됐어요'}else{const q=LS.get('zq',[]);q.push(rec);LS.set('zq',q.slice(-30));SVT='⚠️ 전송에 실패했어요. 다음에 다시 보낼게요'}}
- const e=$('#sv');if(e)e.textContent=SVT}
+ const e=$('#sv');if(e)e.textContent=SVT;if(LV.on)for(let i=0;i<3;i++){try{const j=await lget({a:'score',cls:LV.cls,name:LV.name,sid:LV.sid,stage:G.day,ss:rec.ss,score:rec.score,acc:rec.acc,eq:JSON.stringify(rec.eq)});if(j&&j.ok)break}catch(x){}await new Promise(r=>setTimeout(r,800))}}
 async function friends(back){ov('<h2>🏆 친구들 기록</h2><p>불러오는 중…</p>');let rows=null,on=false;try{rows=await apiList();on=!!rows}catch(e){}
  if(!rows)rows=lrecs();const Ls=rows.filter(r=>r.cls==PR.cls).sort((a,b)=>b.score-a.score);
  ov(`<h2>🏆 6학년 ${esc(PR.cls)}반 친구들</h2><div class="rl">${Ls.length?Ls.map((r,i)=>`<div class="rr${r.name==PR.name?' me':''}"><b>${['🥇','🥈','🥉'][i]||(i+1)+'위'}</b><span class="av" data-ix="${i}"></span><span>${esc(r.name)}<small style="display:block;font-size:14px;opacity:.7">${edesc(r.eq)}</small></span><i>${esc(r.score)}점</i></div>`).join(''):'<p>아직 기록이 없어요</p>'}</div><p style="font-size:14px;opacity:.7">${on?'':API()?'⚠️ 서버에 연결하지 못해 이 기기의 기록만 보여요':'이 기기에 저장된 기록만 보여요'}</p><button class="go" id="bk">돌아가기</button>`);
@@ -244,14 +246,58 @@ async function friends(back){ov('<h2>🏆 친구들 기록</h2><p>불러오는 �
 function apiSetup(back){ov(`<h2>📡 기록 서버 설정</h2><p style="font-size:15px;text-align:left">구글 시트 웹 앱 주소(…/exec)를 붙여넣어요. 학생 기기에는 config.js 파일에 같은 주소를 넣어 다시 올려야 해요.</p><input id="au" style="width:96%;font:inherit;font-size:14px" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(API())}"><p id="ar" style="min-height:24px;font-size:16px"></p><button class="go" id="at">🔌 연결 테스트</button><button class="go" id="as">저장</button><button class="go" id="ab">돌아가기</button>`);
  $('#at').onclick=async()=>{const u=$('#au').value.trim();$('#ar').textContent='확인 중…';try{const r=await fetch(u+(u.includes('?')?'&':'?')+'ping=1'),j=await r.json();$('#ar').textContent=j&&j.ok?'✅ 연결됐어요!':'⚠️ 응답이 이상해요'}catch(e){$('#ar').textContent='⚠️ 연결 실패: 주소와 배포 권한(모든 사용자)을 확인해요'}};
  $('#as').onclick=()=>{LS.set('zapi',$('#au').value.trim());$('#ar').textContent='저장했어요 (이 기기)'};$('#ab').onclick=back}
+let LV={on:0},LT=null,HT=null,HV=null;
+async function lget(p){const u=API();if(!u)throw new Error('noapi');const q=Object.entries(p).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');const r=await fetch(u+(u.includes('?')?'&':'?')+q+'&t='+Date.now());return await r.json()}
+async function liveJoin(){const n=$('#pm').value.replace(/[^가-힣a-zA-Z]/g,''),c=$('#pc').value;if(n.length<2){$('#pm').style.borderColor='red';return}
+ PR={cls:c,name:n};LS.set('zpr',PR);ov('<h2>🎮 입장 중…</h2>');let j=null;try{j=await lget({a:'join',cls:c,name:n})}catch(e){}
+ if(!j||!j.ok){ov(`<h2>🎮 입장 실패</h2><p>${j&&j.err=='noroom'?'선생님이 아직 방을 열지 않았어요.<br>조금 있다가 다시 해 봐요.':'서버에 연결하지 못했어요.'}</p><button class="go" id="b1">돌아가기</button>`);$('#b1').onclick=intro;return}
+ reset();LV={on:1,cls:c,name:n,sid:j.sid,played:0};liveWait()}
+async function liveWait(){clearInterval(LT);
+ ov(`<h2>⏳ 대기실</h2><p style="font-size:22px"><b>${esc(LV.name)}</b> 님</p><p id="lw1" style="font-size:24px">연결 중…</p><p id="lw2" style="font-size:18px"></p><button class="go" id="lsh">🛍️ 상점 구경</button>`);
+ $('#lsh').onclick=()=>{clearInterval(LT);shop()};
+ const tick=async()=>{let s=null;try{s=await lget({a:'state',cls:LV.cls})}catch(e){}if(!s||!s.ok)return;
+  if(s.status!='none'&&s.sid!=LV.sid){clearInterval(LT);LV={on:0};ov('<h2>방이 바뀌었어요</h2><p>선생님이 새 방을 열었어요. 다시 입장해 주세요.</p><button class="go" id="b1">처음으로</button>');$('#b1').onclick=intro;return}
+  if(s.status=='play'&&s.stage>LV.played){clearInterval(LT);LV.played=s.stage;G.day=s.stage;beginDay((s.now-s.startedAt)/1000);return}
+  const L=(s.players||[]).slice().sort((a,b)=>b.score-a.score),i=L.findIndex(p=>p.name==LV.name),t1=$('#lw1'),t2=$('#lw2');
+  if(s.status=='end'){clearInterval(LT);LV={on:0};ov(`<h2>🏁 게임 끝!</h2><p style="font-size:26px">${i>=0?`<b>${i+1}등</b> · ${L[i].score}점`:''}</p><p>선생님 화면을 봐요!</p><button class="go" id="b1">처음으로</button>`);$('#b1').onclick=intro;return}
+  if(t1)t1.textContent=s.status=='lobby'?'선생님이 곧 시작해요! 🙌':'다음 스테이지를 기다려요 ⏳';
+  if(t2)t2.textContent=(L.length?L.length+'명 입장 중':'')+(i>=0&&L[i].score?' · 지금 '+(i+1)+'등 ('+L[i].score+'점)':'')};
+ tick();LT=setInterval(tick,2500)}
+function hostCard(h){ov(h);O.firstChild.classList.add('wide')}
+function hostStop(){clearInterval(HT);if(HV)clearInterval(HV.dr)}
+function hostSetup(msg){hostStop();ov(`<h2>🎮 라이브 게임 열기</h2><p style="font-size:19px">6학년 <select id="hc" style="font:inherit">${[...Array(15)].map((_,i)=>`<option value="${i+1}">${i+1}반</option>`).join('')}</select> <input id="hk" type="password" placeholder="교사 코드" style="font:inherit;width:150px" value="${esc(LS.get('zkey',''))}"></p><p style="font-size:14px;opacity:.7">교사 코드는 구글 스크립트의 TEACHER_KEY 에 적은 글자예요</p><p style="color:#e2603d;min-height:24px">${msg||''}</p><button class="go" id="ho">방 열기</button><button class="go" id="bk">돌아가기</button>`);
+ $('#hc').value=PR.cls||'1';$('#bk').onclick=()=>rank(intro);
+ $('#ho').onclick=async()=>{const c=$('#hc').value,k=$('#hk').value;LS.set('zkey',k);let j=null;try{j=await lget({a:'open',cls:c,key:k})}catch(e){}
+  if(!j||!j.ok)return hostSetup(j&&j.err=='key'?'교사 코드가 달라요':j&&j.err=='nokey'?'스크립트의 TEACHER_KEY를 먼저 정해 주세요':'서버에 연결하지 못했어요 (새 버전으로 다시 배포했는지 확인)');
+  HV={cls:c,key:k,sid:j.sid};hostLobby()}}
+function hostLobby(){hostStop();hostCard(`<h2>🎮 6학년 ${HV.cls}반 라이브</h2><p style="font-size:20px">학생들은 게임을 열고 <b>🎮 라이브 참가</b>를 눌러<br>반과 이름을 넣고 입장해요</p><div id="hp" style="min-height:110px;max-height:230px;overflow:auto"></div><p id="hn" style="font-size:20px"></p><button class="go" id="hs">▶ 시작하기</button><button class="go" id="hx">닫기</button>`);
+ const t=async()=>{let s=null;try{s=await lget({a:'state',cls:HV.cls})}catch(e){}if(!s||!s.ok)return;const L=s.players||[];if($('#hp'))$('#hp').innerHTML=L.map(p=>`<span class="chip">${esc(p.name)}</span>`).join('');if($('#hn'))$('#hn').textContent='입장한 친구 '+L.length+'명'};
+ t();HT=setInterval(t,2500);
+ $('#hs').onclick=async()=>{hostStop();try{await lget({a:'start',cls:HV.cls,key:HV.key})}catch(e){}hostPlay(1)};
+ $('#hx').onclick=async()=>{hostStop();try{await lget({a:'end',cls:HV.cls,key:HV.key})}catch(e){}rank(intro)}}
+async function hostPlay(stage){hostStop();HV.stage=stage;const lim=stage>5?0:STIME[stage-1];
+ hostCard(`<h2>${stage>5?'👹 보스전':'Stage '+stage+' / 5'}</h2><div class="bigt" id="hc1">…</div><p id="hc2" style="font-size:22px"></p><button class="go" id="hb">📊 점수 보기</button><button class="go" id="hx">⏹ 끝내기</button>`);
+ let st=null,off=0;const poll=async()=>{let s=null;try{s=await lget({a:'state',cls:HV.cls})}catch(e){}if(s&&s.ok){st=s;off=s.now-Date.now()}};
+ const draw=()=>{if(!st)return;const rem=lim?lim-(Date.now()+off-st.startedAt)/1000:0,L=st.players||[],n=L.filter(p=>p.st&&p.st[stage-1]!=='').length;if($('#hc1'))$('#hc1').textContent=lim?(rem>0?fmt(rem):'⏰ 시간 종료!'):'⚔️';if($('#hc2'))$('#hc2').textContent=(stage>5?'도전 완료 ':'점수 제출 ')+n+' / '+L.length+'명'};
+ await poll();draw();HT=setInterval(poll,2500);HV.dr=setInterval(draw,250);
+ $('#hb').onclick=()=>hostBoard(stage);
+ $('#hx').onclick=async()=>{hostStop();try{await lget({a:'end',cls:HV.cls,key:HV.key})}catch(e){}rank(intro)}}
+async function hostBoard(stage){hostStop();const fin=stage>5,pts=p=>+(p.st&&p.st[stage-1])||0;
+ const render=async()=>{let s=null;try{s=await lget({a:'state',cls:HV.cls})}catch(e){}if(!s||!s.ok)return;const L=(s.players||[]).slice().sort((a,b)=>b.score-a.score);
+  const pod=[1,0,2].map(i=>{const p=L[i];return p?`<div class="pod p${i+1}"><div style="font-size:30px">${['🥇','🥈','🥉'][i]}</div><span class="av" data-ix="${i}"></span><div style="font-size:22px">${esc(p.name)}</div><div style="font-size:24px"><b>${p.score}</b>점</div><div style="font-size:15px">+${pts(p)}</div></div>`:''}).join('');
+  const rest=L.slice(3).map((p,i)=>`<div class="lr"><b>${i+4}</b><span class="av" data-ix="${i+3}"></span><span>${esc(p.name)}</span><i>${p.score}점 <small>+${pts(p)}</small></i></div>`).join('');
+  hostCard(`<h2>${fin?'🏁 최종 결과':'📊 Stage '+stage+' 점수'}</h2><div class="pods">${pod||'<p>아직 제출한 친구가 없어요</p>'}</div><div class="lb">${rest}</div><button class="go" id="hn">${fin?'🏁 게임 끝내기':stage==5?'⚔️ 보스전 시작':'▶ 다음 스테이지'}</button><button class="go" id="hr">🔄 새로고침</button>`);
+  document.querySelectorAll('.av').forEach(n=>{const p=L[+n.dataset.ix];let q=null;try{q=JSON.parse(p.eq)}catch(e){}if(q)n.append(avatar(q))});
+  $('#hr').onclick=render;$('#hn').onclick=async()=>{try{await lget({a:fin?'end':'next',cls:HV.cls,key:HV.key})}catch(e){}if(fin)rank(intro);else hostPlay(stage+1)}};
+ render()}
 async function rank(back,tab,cls){if(!ADM)return adminGate();tab=tab||'c';cls=cls||PR.cls;ov('<h2>🏆 랭킹</h2><p>불러오는 중…</p>');let db=null,rows=[],uid=null,own=false,on=false;
  if(HAS){try{db=await claude.use('db');const us=await claude.use('user');rows=(await db.collection('scores').get()).docs.map(d=>Object.assign({id:d.id},d.data()));uid=await us.id();own=await us.isOwner()}catch(e){db=null}}else{db=true;let l=null;try{l=await apiList()}catch(e){}on=!!l;rows=(l||lrecs()).map((r,i)=>Object.assign({id:'L'+i},r));own=true}
  if(!db){ov('<h2>🏆 랭킹</h2><p>관리자(선생님)만 볼 수 있어요.</p><button class="go" id="bk">돌아가기</button>');$('#bk').onclick=back;return}
- let h=`<h2>🏆 랭킹</h2><div><button class="tab${tab=='c'?' on':''}" id="t1">우리 반 순위</button><button class="tab${tab=='a'?' on':''}" id="t2">반 평균 순위</button><button class="tab" id="sv1">📡 서버 설정</button></div>`;h+=`<p style="font-size:14px;margin:4px">${API()?(on?'📡 서버 연결됨':'⚠️ 서버에서 못 읽어 이 기기 기록만 표시'):'⚠️ 서버 미연결 — 이 기기 기록만 표시'}</p>`;
+ let h=`<h2>🏆 랭킹</h2><div><button class="tab${tab=='c'?' on':''}" id="t1">우리 반 순위</button><button class="tab${tab=='a'?' on':''}" id="t2">반 평균 순위</button><button class="tab" id="sv1">📡 서버 설정</button><button class="tab" id="lvb">🎮 라이브 게임</button></div>`;h+=`<p style="font-size:14px;margin:4px">${API()?(on?'📡 서버 연결됨':'⚠️ 서버에서 못 읽어 이 기기 기록만 표시'):'⚠️ 서버 미연결 — 이 기기 기록만 표시'}</p>`;
  if(tab=='c'){const Ls=RL=rows.filter(r=>r.cls==cls).sort((a,b)=>b.score-a.score);h+=`<p>6학년 <select id="sc" style="font:inherit">${[...Array(15)].map((_,i)=>`<option value="${i+1}"${i+1==cls?' selected':''}>${i+1}반</option>`).join('')}</select> (${Ls.length}명)</p><div class="rl">${Ls.length?Ls.map((r,i)=>`<div class="rr${r.id==uid?' me':''}"><b>${['🥇','🥈','🥉'][i]||(i+1)+'위'}</b><span class="av" data-ix="${i}"></span><span>${esc(r.name)}<small style="display:block;font-size:14px;opacity:.7">단계 ${prog(r.st)}<br>${edesc(r.eq)}</small></span><i>${esc(r.score)}점</i></div>`).join(''):'<p>아직 기록이 없어요</p>'}</div>`}
  else{const g={};rows.forEach(r=>(g[r.cls]=g[r.cls]||[]).push(r.score));const Ls=Object.entries(g).map(([c,a])=>({c,n:a.length,v:Math.round(a.reduce((x,y)=>x+y,0)/a.length)})).sort((a,b)=>b.v-a.v);h+=`<div class="rl">${Ls.length?Ls.map((r,i)=>`<div class="rr"><b>${['🥇','🥈','🥉'][i]||(i+1)+'위'}</b><span>${esc(r.c)}반 (${r.n}명)</span><i>평균 ${r.v}점</i></div>`).join(''):'<p>아직 기록이 없어요</p>'}</div>`}
  h+=`<button class="go" id="bk">돌아가기</button>`+(own?`<button class="go" id="rs">🗑️ 랭킹 초기화</button><button class="go" id="cp">🔑 비밀번호 변경</button>`:'');ov(h);document.querySelectorAll('.av').forEach(n=>{const r=RL[+n.dataset.ix];if(r&&r.eq)n.append(avatar(r.eq))});
- if($('#sv1'))$('#sv1').onclick=()=>apiSetup(()=>rank(back,tab,cls));$('#t1').onclick=()=>rank(back,'c',cls);$('#t2').onclick=()=>rank(back,'a',cls);$('#bk').onclick=back;if($('#sc'))$('#sc').onchange=e=>rank(back,'c',e.target.value);
+ if($('#sv1'))$('#sv1').onclick=()=>apiSetup(()=>rank(back,tab,cls));if($('#lvb'))$('#lvb').onclick=()=>hostSetup();$('#t1').onclick=()=>rank(back,'c',cls);$('#t2').onclick=()=>rank(back,'a',cls);$('#bk').onclick=back;if($('#sc'))$('#sc').onchange=e=>rank(back,'c',e.target.value);
  if($('#cp'))$('#cp').onclick=async()=>{try{await cfg.del()}catch(x){}ADM=false;adminGate()};
  if($('#rs'))$('#rs').onclick=async e=>{if(API()){e.target.textContent='구글 시트에서 지워요';return}if(!e.target.dataset.s){e.target.dataset.s=1;e.target.textContent='정말 모두 삭제? 한 번 더!';return}try{if(HAS){for(const r of rows)await db.doc('scores/'+r.id).delete()}else LS.set('zrecs',[])}catch(x){}rank(back,tab,cls)}}
 function shop(msg){const tb=[['up','🛠️ 가게'],['me','🧑‍🍳 캐릭터'],['bg','🗺️ 배경맵']],it=(k,id,nm,c)=>{const ow=G.own[k].includes(id),on=G.eq[k]==id;return `<button class="opt${on?' good':''}" data-i="${k}|${id}|${c}">${nm}<br><small>${on?(+c>0?'착용 중 (누르면 해제·환불)':'착용 중 (누르면 해제)'):ow?'착용하기':'🪙 '+c}</small></button>`};
@@ -259,12 +305,12 @@ function shop(msg){const tb=[['up','🛠️ 가게'],['me','🧑‍🍳 캐릭�
  if(STAB=='up')h+=Object.entries(UP).map(([k,u])=>{const l=G.up[k];return `<div class="shopi"><span>${u.n}<small>${u.d}</small></span><span>${[1,2].map(n=>`<button data-u="${k}|${n}" class="${l>=n?'sel':''}">Lv.${n}<br><small>${l>=n?'적용 중 · 환불':'🪙 '+u.c[n-1]}</small></button>`).join(' ')}</span></div>`}).join('');
  else if(STAB=='me')h+=[['hat','모자',HATS],['out','앞치마',OUTS],['acc','꾸미기',ACCS]].map(([k,n,Ls])=>`<p>${n}</p><div class="opts">${Ls.map(([id,nm,c])=>it(k,id,nm,c)).join('')}</div>`).join('');
  else h+=`<div class="opts">${BG.map((b,i)=>it('bg',String(i),b.n,b.c)).join('')}</div>`;
- h+=`<p style="color:#e2603d;min-height:26px">${msg||''}</p><button class="go" id="nx">${G.day<5?'다음 날 시작 ▶':'⚔️ 보스전 시작!'}</button>`;ov(h);
+ h+=`<p style="color:#e2603d;min-height:26px">${msg||''}</p><button class="go" id="nx">${LV.on?'⏳ 대기실로 ▶':G.day<5?'다음 날 시작 ▶':'⚔️ 보스전 시작!'}</button>`;ov(h);
  const pv=me.cloneNode(true);pv.style.cssText+=';left:26px;top:34px;transform:scale(1.5);transition:none;animation:none';O.firstChild.append(pv);
  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{STAB=b.dataset.t;shop()});
  document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const [k,n]=b.dataset.u.split('|'),m=+n,l=G.up[k],c=UP[k].c[m-1];if(l==m){G.coin+=c;G.up[k]=m-1;return shop(`🪙 ${c} 환불됐어요!`)}if(l>m)return shop('높은 단계부터 해제해요');if(l<m-1)return shop('먼저 Lv.'+(m-1)+'을 사요');if(G.coin<c)return shop('🪙 돈이 부족해요!');G.coin-=c;G.up[k]=m;shop()});
  document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const [k,id,c]=b.dataset.i.split('|');if(!G.own[k].includes(id)){if(G.coin<+c)return shop('🪙 돈이 부족해요!');G.coin-=+c;G.own[k].push(id)}if(G.eq[k]==id){const rf=+c>0&&G.own[k].includes(id);if(rf){G.coin+=+c;G.own[k]=G.own[k].filter(x=>x!=id)}G.eq[k]=DF[k];dress();applyBG();return shop(rf?`🪙 ${c} 환불됐어요!`:'')}G.eq[k]=id;dress();applyBG();shop()});
- $('#nx').onclick=()=>{save();G.day=Math.min(G.day+1,6);beginDay()}}
+ $('#nx').onclick=()=>{save();if(LV.on)return liveWait();G.day=Math.min(G.day+1,6);beginDay()}}
 const BOSSR=['.K..........K.','KRK........KRK','.KKKKKKKKKKKK.','KVVVVVVVVVVVVK','KVVWWVVVVWWVVK','KVVWKVVVVWKVVK','KVVVVVVVVVVVVK','KVVKKKKKKKKVVK','KVVKRRRRRRKVVK','KVVKWRWRWRKVVK','.KVVKKKKKKVVK.','..KKVVVVVVKK..','...KKKKKKKK...'],PAN=['........KKKK..','.......KDDDDK.','KKKKKKKDDDDDDK','KNNNNNKDDDDDDK','KKKKKK.KDDDDK.','........KKKK..'];
 const BST=[330,300],BXA=[366,300],BC=[480,273];
 {const sp=spr(PAN,{K:'#3b2417',D:'#5a5a6a',N:'#8a5a2b'},0,0);sp.className='pp';me.pan=el('div','pan');me.pan.append(sp);me.append(me.pan)}
@@ -294,9 +340,9 @@ function bossLose(){ov('<h2>💔 보스에게 졌어요</h2><p>하트를 다 잃
 const fmt=t=>{t=Math.max(0,Math.ceil(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 function timeUp(){closeQ();ov('<h2>⏰ 시간 종료!</h2>');setTimeout(dayEnd,900)}
 function dayEnd(){D.over=1;save();dayEndView()}
-function dayEndView(){ov(`<h2>⏰ Day ${G.day} 종료!</h2><p>👥 서빙 성공 ${D.done}명 → <b>+${D.pts||0}점</b></p><p>😢 놓친 손님 ${D.lost}명 · 🪙 번 돈 ${D.earn}</p><p>현재 총점 <b>${score()}점</b></p><p id="sv" style="font-size:16px;opacity:.7">${SVT||'점수 저장 중…'}</p><button class="go" id="b1">${G.day<5?'상점 🛍️':'상점 · 보스전 ⚔️'}</button><button class="go" id="fr">🏆 친구들 기록</button>`);$('#b1').onclick=()=>shop();$('#fr').onclick=()=>friends(dayEndView)}
+function dayEndView(){ov(`<h2>⏰ Day ${G.day} 종료!</h2><p>👥 서빙 성공 ${D.done}명 → <b>+${D.pts||0}점</b></p><p>😢 놓친 손님 ${D.lost}명 · 🪙 번 돈 ${D.earn}</p><p>현재 총점 <b>${score()}점</b></p><p id="sv" style="font-size:16px;opacity:.7">${SVT||'점수 저장 중…'}</p><button class="go" id="b1">${G.day<5||LV.on?'상점 🛍️':'상점 · 보스전 ⚔️'}</button>${LV.on?'<button class="go" id="lw">⏳ 대기실로 ▶</button>':'<button class="go" id="fr">🏆 친구들 기록</button>'}`);$('#b1').onclick=()=>shop();if(LV.on)$('#lw').onclick=liveWait;else $('#fr').onclick=()=>friends(dayEndView)}
 function final(){save();finalView()}
-function finalView(w){const n=acc()>=.8?3:acc()>=.55?2:1;ov(`<h2>${w?'🎉 보스 격파! 모든 판 완료!':'🏆 Happy Restaurant 졸업!'}</h2><div class="stars">${'⭐'.repeat(n)}</div><p>점수 <b>${score()}점</b> (서빙한 손님 ${G.served||0}명 + 보스 보너스 ${G.bonus||0})</p><p id="sv" style="font-size:16px;opacity:.7">${SVT||'점수 저장 중…'}</p><p>내가 만든 문장</p><div class="sl">${G.st.sent.slice(-8).map(x=>'✔ '+esc(x)).join('<br>')}</div><button class="go" id="fr">🏆 친구들 기록</button><button class="go" id="b1">다시 하기 🔄</button>`);$('#fr').onclick=()=>friends(finalView);$('#b1').onclick=()=>{reset();beginDay()}}
+function finalView(w){const n=acc()>=.8?3:acc()>=.55?2:1;ov(`<h2>${w?'🎉 보스 격파! 모든 판 완료!':'🏆 Happy Restaurant 졸업!'}</h2><div class="stars">${'⭐'.repeat(n)}</div><p>점수 <b>${score()}점</b> (서빙한 손님 ${G.served||0}명 + 보스 보너스 ${G.bonus||0})</p><p id="sv" style="font-size:16px;opacity:.7">${SVT||'점수 저장 중…'}</p><p>내가 만든 문장</p><div class="sl">${G.st.sent.slice(-8).map(x=>'✔ '+esc(x)).join('<br>')}</div>${LV.on?'':'<button class="go" id="fr">🏆 친구들 기록</button>'}<button class="go" id="b1">${LV.on?'⏳ 대기실로':'다시 하기 🔄'}</button>`);if($('#fr'))$('#fr').onclick=()=>friends(finalView);$('#b1').onclick=()=>{if(LV.on)return liveWait();reset();beginDay()}}
 let ADM=false;
 async function hashPw(p,salt){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h1=0xdeadbeef,h2=0x41c6ce57;const t=salt+p;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(16)}}
 const cfg={async get(){if(HAS){const d=await (await claude.use('db')).doc('config/admin').get();return d.exists?d.data():null}return LS.get('zcfg',null)},async set(v){if(HAS)await (await claude.use('db')).doc('config/admin').set(v);else LS.set('zcfg',v)},async del(){if(HAS)await (await claude.use('db')).doc('config/admin').delete();else LS.set('zcfg',null)}};
@@ -308,11 +354,11 @@ async function adminGate(msg){if(ADM)return rank(intro);let d=null,okc=true;try{
  $('#ok').onclick=async()=>{const p=$('#pw').value;
   if(first){if(p.length<4)return adminGate('4자 이상 입력해요');if(p!==$('#pw2').value)return adminGate('두 비밀번호가 달라요');const salt=Math.random().toString(36).slice(2);try{await cfg.set({salt,hash:await hashPw(p,salt)});ADM=true;rank(intro)}catch(e){adminGate('저장 실패: 권한을 확인해요')}}
   else{let okk=false;try{okk=(await hashPw(p,d.salt))===d.hash}catch(e){}if(okk){ADM=true;rank(intro)}else adminGate('비밀번호가 틀렸어요')}}}
-function intro(){ADM=false;ov(`<h2>🍽️ ZETO’s Happy Restaurant</h2><p style="font-size:20px">6학년 <select id="pc" style="font:inherit">${[...Array(15)].map((_,i)=>`<option value="${i+1}">${i+1}반</option>`).join('')}</select> 이름 <input id="pm" maxlength="5" placeholder="이름" style="width:120px;font:inherit"></p><p style="font-size:16px;opacity:.7">이름만 써요 (예: 김하늘)</p>${API()?'':'<p style="font-size:13px;color:#e2603d">⚠️ 기록 서버가 연결되지 않았어요 (점수가 이 기기에만 저장돼요)</p>'}<p style="text-align:left;line-height:1.6;font-size:19px">① 손님을 터치 → 주문을 <b>읽고</b> 받기 📖<br>② 주방에서 완성된 음식을 터치해 가져오기 🍳<br>③ 손님 테이블을 터치 → 영어로 <b>써서</b> 서빙하기 ✏️<br>번 돈으로 캐릭터·배경맵을 꾸밀 수 있어요!</p><button class="go" id="b1">시작하기 ▶</button><button class="go" id="fr">🏆 친구들 기록</button><button class="go" id="inst" style="display:none">📲 앱으로 설치</button><button class="go" id="ad" style="display:none">🔒 관리자</button>`);
- $('#pc').value=PR.cls;$('#pm').value=PR.name;if(DIP)$('#inst').style.display='';$('#inst').onclick=()=>{if(DIP){DIP.prompt();DIP=null;$('#inst').style.display='none'}};$('#ad').onclick=()=>adminGate();$('#fr').onclick=()=>{PR.cls=$('#pc').value;friends(intro)};
+function intro(){ADM=false;ov(`<h2>🍽️ ZETO’s Happy Restaurant</h2><p style="font-size:20px">6학년 <select id="pc" style="font:inherit">${[...Array(15)].map((_,i)=>`<option value="${i+1}">${i+1}반</option>`).join('')}</select> 이름 <input id="pm" maxlength="5" placeholder="이름" style="width:120px;font:inherit"></p><p style="font-size:16px;opacity:.7">이름만 써요 (예: 김하늘)</p>${API()?'':'<p style="font-size:13px;color:#e2603d">⚠️ 기록 서버가 연결되지 않았어요 (점수가 이 기기에만 저장돼요)</p>'}<p style="text-align:left;line-height:1.6;font-size:19px">① 손님을 터치 → 주문을 <b>읽고</b> 받기 📖<br>② 주방에서 완성된 음식을 터치해 가져오기 🍳<br>③ 손님 테이블을 터치 → 영어로 <b>써서</b> 서빙하기 ✏️<br>번 돈으로 캐릭터·배경맵을 꾸밀 수 있어요!</p><button class="go" id="b1">시작하기 ▶</button><button class="go" id="lj">🎮 라이브 참가</button><button class="go" id="fr">🏆 친구들 기록</button><button class="go" id="inst" style="display:none">📲 앱으로 설치</button><button class="go" id="ad" style="display:none">🔒 관리자</button>`);
+ $('#pc').value=PR.cls;$('#pm').value=PR.name;if(DIP)$('#inst').style.display='';$('#inst').onclick=()=>{if(DIP){DIP.prompt();DIP=null;$('#inst').style.display='none'}};$('#ad').onclick=()=>adminGate();$('#fr').onclick=()=>{PR.cls=$('#pc').value;friends(intro)};$('#lj').onclick=liveJoin;
  if(!HAS)$('#ad').style.display='';try{claude.use('user').then(u=>u&&u.isOwner()).then(o=>{if(o&&$('#ad'))$('#ad').style.display=''}).catch(()=>{})}catch(e){}
  $('#b1').onclick=()=>{const m=$('#pm').value.replace(/[^가-힣a-zA-Z]/g,'');if(m.length<2){$('#pm').style.borderColor='red';return}PR={cls:$('#pc').value,name:m};try{localStorage.setItem('zpr',JSON.stringify(PR))}catch(e){}reset();beginDay()}}
-function beginDay(){closeQ();noov();D={boss:G.day>5?{hp:8,max:8,lives:3}:null,total:0,limit:G.day>5?0:STIME[G.day-1],pts:0,spawned:0,done:0,lost:0,earn:0,last:-99,t:0,cust:[],dishes:[],carry:null,paused:1,over:0};
+function beginDay(off){closeQ();noov();D={boss:G.day>5?{hp:8,max:8,lives:3}:null,total:0,limit:G.day>5?0:STIME[G.day-1],pts:0,spawned:0,done:0,lost:0,earn:0,last:-99,t:off!=null?off+1.4:0,cust:[],dishes:[],carry:null,paused:1,over:0};
  W.innerHTML='';$('#slots').innerHTML='';me.cr.textContent='';
  if(!D.boss)TB.forEach(([x,y],i)=>{const ok=i<seats(),t=el('div','tb'+(ok?'':' lock'),ok?i+1:'🔒');t.style.cssText=`left:${x-70}px;top:${y}px;z-index:${y+30}`;t.onclick=()=>ok?tapSeat(i):toast('가게를 꾸며서 테이블을 늘려요 🪑');W.append(t)});
  me._x=195;me._y=322;me.style.transition='none';me.style.left='195px';me.style.top='322px';me.style.zIndex=322;W.append(me);
